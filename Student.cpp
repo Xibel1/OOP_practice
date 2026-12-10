@@ -97,3 +97,9 @@ ostream& operator<<(ostream &out, const Student &s) {
 
     return out;
 }
+
+bool Student::operator==(const Student &s) const {
+    return (id == s.id && surname == s.surname && name == s.name && patronymic == s.patronymic &&
+            birthDate == s.birthDate && phone == s.phone && faculty == s.faculty &&
+            course == s.course && group == s.group);
+}

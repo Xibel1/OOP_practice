@@ -31,6 +31,7 @@ public:
 
     friend istream &operator>>(istream &in, Student &s);
     friend ostream &operator<<(ostream &out, const Student &s);
+    bool operator==(const Student &s) const;
 };
 
 #endif
