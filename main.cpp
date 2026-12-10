@@ -5,14 +5,8 @@ int main() {
 
     cin >> object1 >> object2 >> object3;
 
-    cout << "Object 1:" << endl;
-    object1.print();
-
-    cout << "Object 2:" << endl;
-    object2.print();
-
-    cout << "Object 3:" << endl;
-    object3.print();
-
+    cout << endl;
+    cout << object1 << endl << object2 << endl << object3 << endl;
+    
     return 0;
 }

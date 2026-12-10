@@ -30,6 +30,7 @@ public:
     void print();
 
     friend istream &operator>>(istream &in, Student &s);
+    friend ostream &operator<<(ostream &out, const Student &s);
 };
 
 #endif

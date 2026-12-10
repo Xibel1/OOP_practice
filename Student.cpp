@@ -80,3 +80,20 @@ istream& operator>>(istream &in, Student &s) {
 
     return in;
 }
+
+ostream& operator<<(ostream &out, const Student &s) {
+    out << "\n================================" << endl;
+    out << "       STUDENT INFORMATION" << endl;
+    out << "================================" << endl;
+    out << "ID: " << s.id << endl;
+    out << "Surname: " << s.surname << endl;
+    out << "Name: " << s.name << endl;
+    out << "Patronymic: " << s.patronymic << endl;
+    out << "Birth Date: " << s.birthDate << endl;
+    out << "Phone: " << s.phone << endl;
+    out << "Faculty: " << s.faculty << endl;
+    out << "Course: " << s.course << endl; 
+    out << "Group: " << s.group << endl;
+
+    return out;
+}
