@@ -1,7 +1,7 @@
 #ifndef STUDENT_H
 #define STUDENT_H
 
-
+#include <iostream>
 #include <string>
 
 using namespace std;
@@ -28,6 +28,8 @@ public:
     ~Student();
 
     void print();
+
+    friend istream &operator>>(istream &in, Student &s);
 };
 
 #endif

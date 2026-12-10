@@ -1,16 +1,18 @@
 #include "Student.h"
 
 int main() {
-    Student s1;
+    Student object1, object2, object3;
 
-    Student s2(1, "Safiyan", "Andrii", "Volodumurovich", "13.05.2009", "0394690293", "IT", 3, "KN-321");
+    cin >> object1 >> object2 >> object3;
 
-    Student s3(s2);
+    cout << "Object 1:" << endl;
+    object1.print();
 
-    s1.print();
-    s2.print();
-    s3.print();
+    cout << "Object 2:" << endl;
+    object2.print();
 
+    cout << "Object 3:" << endl;
+    object3.print();
 
     return 0;
 }
