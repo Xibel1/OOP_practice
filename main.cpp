@@ -1,4 +1,5 @@
 #include "Student.h"
+#include "Teacher.h"
 
 int main() {
     Student object1, object2, object3;
@@ -21,6 +22,13 @@ int main() {
         cout << "Student 1 == Student 3: Equal" << endl;
     else
         cout << "Student 1 == Student 3: Not equal" << endl;
+
+    Teacher object4(1, "Trach", "Denis",
+                    "Vasulovich", "15.05.1985",
+                    "0968573201", "Computer Science",
+                    "C++, OOP");
+
+    object4.print();
 
     return 0;
 }
