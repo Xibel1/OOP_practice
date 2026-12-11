@@ -30,5 +30,12 @@ int main() {
 
     object4.print();
 
+    Teacher object5(2, "Zvanetskiy", "Nazar",
+                "Konstantunovich", "20.08.2000",
+                "0934680472", "Mathematics",
+                "Algebra, Geometry");
+
+    object5.print();
+
     return 0;
 }

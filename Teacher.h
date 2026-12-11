@@ -1,26 +1,22 @@
 #ifndef TEACHER_H
 #define TEACHER_H
 
-#include <iostream>
-#include <string>
+#include "Person.h"
 
 using namespace std;
 
-class Teacher {
+class Teacher : public Person {
 private:
-    int id;
-    string surname;
-    string name;
-    string patronymic;
-    string birthDate;
-    string phone;
     string commission;
     string subjects;
 
 public:
     Teacher();
 
-    Teacher(int id, string surname, string name, string patronymic, string birthDate, string phone, string commission, string subject);
+    Teacher(int id, string surname, string name,
+            string patronymic, string birthDate,
+            string phone, string commission,
+            string subjects);
 
     void print();
 };

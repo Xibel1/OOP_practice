@@ -1,19 +1,12 @@
 #ifndef STUDENT_H
 #define STUDENT_H
 
-#include <iostream>
-#include <string>
+#include "Person.h"
 
 using namespace std;
 
-class Student {
+class Student : public Person {
 private:
-    int id;
-    string surname;
-    string name;
-    string patronymic;
-    string birthDate;
-    string phone;
     string faculty;
     int course;
     string group;
@@ -21,13 +14,16 @@ private:
 public:
     Student();
 
-    Student(int id, string surname, string name, string patronymic, string birthDate, string phone, string faculty, int course, string group);
+    Student(int id, string surname, string name,
+            string patronymic, string birthDate,
+            string phone, string faculty,
+            int course, string group);
 
     Student(const Student &s);
 
     ~Student();
 
-    void print();
+    void print(ostream &out = cout) const;
 
     friend istream &operator>>(istream &in, Student &s);
     friend ostream &operator<<(ostream &out, const Student &s);
