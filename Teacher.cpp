@@ -3,8 +3,11 @@
 using namespace std;
 
 Teacher::Teacher() : Person() {
-    commission = "";
-    subjects = "";
+    cout << "Commission: ";
+    cin >> commission;
+
+    cout << "Subjects: ";
+    cin >> subjects;
 }
 
 Teacher::Teacher(int id, string surname, string name, string patronymic, string birthDate, string phone, string commission, string subjects) : Person(id, surname, name, patronymic, birthDate, phone) {
@@ -13,15 +16,11 @@ Teacher::Teacher(int id, string surname, string name, string patronymic, string 
     this->subjects = subjects;
 }
 
-void Teacher::print() {
-    cout << "\n================================" << endl;
-    cout << "       TEACHER INFORMATION" << endl;
-    cout << "================================" << endl;
+void Teacher::print(ostream &out) const {
+    Person::print(out);
 
-    Person::print();
-
-    cout << "Commission: " << commission << endl;
-    cout << "Subjects: " << subjects << endl;
+    out << "Commission: " << commission << endl;
+    out << "Subjects: " << subjects << endl;
 }
 
 void Teacher::showRole() const {

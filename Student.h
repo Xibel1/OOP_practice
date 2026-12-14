@@ -23,7 +23,7 @@ public:
 
     ~Student();
 
-    void print(ostream &out = cout) const;
+    void print(ostream &out = cout) const override;
 
     void showRole() const override;
 

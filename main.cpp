@@ -1,41 +1,47 @@
 #include "Student.h"
 #include "Teacher.h"
 
+int menu() {
+    int choice;
+
+    cout << "1. Create Student" << endl;
+    cout << "2. Create Teacher" << endl;
+
+    cout << "Enter your choice: ";
+    cin >> choice;
+
+    return choice;
+}
+
 int main() {
-    Student object1, object2, object3;
+    Person* object[5];
 
-    cin >> object1 >> object2 >> object3;
+    for (int i = 0; i < 5; ++i) {
+        int choice = menu();
 
-    cout << endl;
-    cout << object1 << endl << object2 << endl << object3;
+        if (choice == 1) {
+            object[i] = new Student();
+        } else if (choice == 2) {
+            object[i] = new Teacher();
+        } else {
+            cout << "Invalid choice. Please try again." << endl;
+            --i;
+            continue;
+        }
+    }
 
-    cout << "\n================================" << endl;
-    cout << "       STUDENT COMPARISON" << endl;
-    cout << "================================" << endl;
+    for (int i = 0; i < 5; ++i) {
+        object[i]->print();
+        cout << endl;
+    }
 
-    if (object1 == object2)
-        cout << "Student 1 == Student 2: Equal" << endl;
-    else
-        cout << "Student 1 == Student 2: Not equal" << endl;
+    for (int i = 0; i < 5; ++i) {
+        object[i]->showRole();
+    }
 
-    if (object1 == object3)
-        cout << "Student 1 == Student 3: Equal" << endl;
-    else
-        cout << "Student 1 == Student 3: Not equal" << endl;
-
-    Teacher object4(1, "Trach", "Denis",
-                    "Vasulovich", "15.05.1985",
-                    "0968573201", "Computer Science",
-                    "C++, OOP");
-
-    object4.print();
-
-    Teacher object5(2, "Zvanetskiy", "Nazar",
-                "Konstantunovich", "20.08.2000",
-                "0934680472", "Mathematics",
-                "Algebra, Geometry");
-
-    object5.print();
+    for (int i = 0; i < 5; ++i) {
+        delete object[i];
+    }
 
     return 0;
 }

@@ -21,7 +21,7 @@ public:
 
     virtual ~Person() = default;
 
-    void print(ostream &out = cout) const;
+    virtual void print(ostream &out = cout) const;
 
     virtual void showRole() const = 0;
 };

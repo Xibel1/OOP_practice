@@ -1,12 +1,25 @@
 #include "Person.h"
 
+using namespace std;
+
 Person::Person() {
-    id = 0;
-    surname = "";
-    name = "";
-    patronymic = "";
-    birthDate = "";
-    phone = "";
+    cout << "ID: ";
+    cin >> id;
+
+    cout << "Surname: ";
+    cin >> surname;
+
+    cout << "Name: ";
+    cin >> name;
+
+    cout << "Patronymic: ";
+    cin >> patronymic;
+
+    cout << "Birth Date: ";
+    cin >> birthDate;
+
+    cout << "Enter Phone: ";
+    cin >> phone;
 }
 
 Person::Person(int id, string surname, string name, string patronymic, string birthDate, string phone) {

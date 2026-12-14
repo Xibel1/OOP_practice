@@ -3,9 +3,14 @@
 using namespace std;
 
 Student::Student() : Person() {
-    faculty = "";
-    course = 0;
-    group = "";
+    cout << "Faculty: ";
+    cin >> faculty;
+
+    cout << "Course: ";
+    cin >> course;
+
+    cout << "Group: ";
+    cin >> group;
 }
 
 Student::Student(int id, string surname, string name,
@@ -42,31 +47,31 @@ istream& operator>>(istream &in, Student &s) {
     cout << "       ENTER STUDENT DATA" << endl;
     cout << "================================" << endl;
 
-    cout << "Enter ID: ";
+    cout << "ID: ";
     in >> s.id;
 
-    cout << "Enter Surname: ";
+    cout << "Surname: ";
     in >> s.surname;
 
-    cout << "Enter Name: ";
+    cout << "Name: ";
     in >> s.name;
 
-    cout << "Enter Patronymic: ";
+    cout << "Patronymic: ";
     in >> s.patronymic;
 
-    cout << "Enter Birth Date: ";
+    cout << "Birth Date: ";
     in >> s.birthDate;
 
-    cout << "Enter Phone: ";
+    cout << "Phone: ";
     in >> s.phone;
 
-    cout << "Enter Faculty: ";
+    cout << "Faculty: ";
     in >> s.faculty;
 
-    cout << "Enter Course: ";
+    cout << "Course: ";
     in >> s.course;
 
-    cout << "Enter Group: ";
+    cout << "Group: ";
     in >> s.group;
 
     return in;

@@ -18,7 +18,7 @@ public:
             string phone, string commission,
             string subjects);
 
-    void print();
+    void print(ostream &out = cout) const override;
 
     void showRole() const override;
 };
