@@ -25,6 +25,8 @@ public:
 
     void print(ostream &out = cout) const;
 
+    void showRole() const override;
+
     friend istream &operator>>(istream &in, Student &s);
     friend ostream &operator<<(ostream &out, const Student &s);
     bool operator==(const Student &s) const;

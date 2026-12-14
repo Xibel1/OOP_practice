@@ -19,7 +19,11 @@ public:
     Person();
     Person(int id, string surname, string name, string patronymic, string birthDate, string phone);
 
+    virtual ~Person() = default;
+
     void print(ostream &out = cout) const;
+
+    virtual void showRole() const = 0;
 };
 
 #endif

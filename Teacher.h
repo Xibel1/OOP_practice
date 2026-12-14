@@ -19,6 +19,8 @@ public:
             string subjects);
 
     void print();
+
+    void showRole() const override;
 };
 
 #endif

@@ -93,3 +93,7 @@ bool Student::operator==(const Student &s) const {
             course == s.course &&
             group == s.group);
 }
+
+void Student::showRole() const {
+    cout << "Role: Student" << endl;
+}

@@ -23,3 +23,7 @@ void Teacher::print() {
     cout << "Commission: " << commission << endl;
     cout << "Subjects: " << subjects << endl;
 }
+
+void Teacher::showRole() const {
+    cout << "Role: Teacher" << endl;
+}
