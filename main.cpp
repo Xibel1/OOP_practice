@@ -1,79 +1,120 @@
 #include <iostream>
-#include "Vector.h"
+#include <vector>
+#include <algorithm>
+#include <cstdlib>
 #include "Teacher.h"
 #include "Student.h"
 #include "Person.h"
 
 using namespace std;
 
+int menu() {
+    int choice;
+    cout << "Menu:\n";
+    cout << "1. add Teacher\n";
+    cout << "2. add Student\n";
+    cout << "3. Exit\n";
+    cout << "Enter your choice: ";
+    cin >> choice;
+
+    return choice;
+}
+
 int main() {
-    Vector<int> numbers;
 
-    for (int i = 0; i < 15; ++i) {
-        numbers.push_back(i);
+    vector<int> oddNumbers(10);
+    vector<int> evenNumbers(10);
+
+    for (int i = 0; i < oddNumbers.size(); ++i) {
+        oddNumbers[i] = (rand() % 50) * 2 + 1;
     }
 
-    cout << "Size: " << numbers.getSize() << endl;
-    cout << "Capacity: " << numbers.getCapacity() << endl;
-
-    for (int i = 0; i < numbers.getSize(); ++i) {
-        cout << numbers[i] << " ";
+    for (vector<int>::iterator it = evenNumbers.begin(); it != evenNumbers.end(); ++it) {
+        *it = (rand() % 50 + 1) * 2;
     }
 
-    cout << endl;
-    cout << "Element at index 5: " << numbers.at(5) << endl;
+    sort(oddNumbers.begin(), oddNumbers.end());
+    sort(evenNumbers.begin(), evenNumbers.end());
 
-    numbers.pop_back();
+    vector<int> mergedNumbers(20);
 
-    cout << "Size after pop_back: " << numbers.getSize() << endl;
+    merge(oddNumbers.begin(), oddNumbers.end(),
+          evenNumbers.begin(), evenNumbers.end(),
+          mergedNumbers.begin());
 
-    Vector<long> longNumbers;
-
-    longNumbers.push_back(100);
-    longNumbers.push_back(200);
-
-    cout << "Long numbers: ";
-    for (int i = 0; i < longNumbers.getSize(); ++i) {
-        cout << longNumbers[i] << " ";
+    cout << "oddNumbers: ";
+    for (int i = 0; i < oddNumbers.size(); ++i) {
+        cout << oddNumbers[i] << " ";
     }
     cout << endl;
 
-    Vector<float> floatNumbers;
-    floatNumbers.push_back(1.5);
-    floatNumbers.push_back(2.5);
-
-    cout << "Float numbers: ";
-    for (int i = 0; i < floatNumbers.getSize(); ++i) {
-        cout << floatNumbers[i] << " ";
+    cout << "evenNumbers: ";
+    for (int i = 0; i < evenNumbers.size(); ++i) {
+        cout << evenNumbers[i] << " ";
     }
     cout << endl;
 
-    Vector<double> doubleNumbers;
-    doubleNumbers.push_back(1.5);
-    doubleNumbers.push_back(2.5);
-
-    cout << "Double numbers: ";
-    for (int i = 0; i < doubleNumbers.getSize(); ++i) {
-        cout << doubleNumbers[i] << " ";
+    cout << "mergedNumbers: ";
+    for (int i = 0; i < mergedNumbers.size(); ++i) {
+        cout << mergedNumbers[i] << " ";
     }
     cout << endl;
 
-    Vector<Person*> people;
+    vector<Person*> people;
 
-    people.push_back(new Student(1, "Safiyan", "Andrii", "Volodumurovich", "13.05.2009", "0934690293", "IT", 3, "KN-321"));
+    int choice = menu();
 
-    people.push_back(new Student(2, "Petrenko", "Petro", "Petrovych", "02.02.2010", "0971234567", "IT", 2, "KN-221"));
+    while (choice != 3) {
+        if (choice == 1) {
+            people.push_back(new Teacher);
+        }
+        else if (choice == 2) {
+            people.push_back(new Student);
+        }
 
-    people.push_back(new Teacher(3, "Zvanetskyi", "Nazar", "Konstantinovych", "03.03.1980", "0961234567", "IT", "Programming"));
-
-    people.push_back(new Teacher(4, "Trach", "Denis", "Vasulovich", "04.04.2000", "0951234567", "IT", "WEB"));
-
-    for (int i = 0; i < people.getSize(); ++i) {
-        people[i]->showRole();
+        choice = menu();
     }
 
-    for (int i = 0; i < people.getSize(); ++i) {
+    vector<Person*> secondPeople = people;
+
+    for (vector<Person*>::iterator it = people.begin(); it != people.end();) {
+        if (dynamic_cast<Student*>(*it) != nullptr) {
+            it = people.erase(it);
+        }
+        else {
+            ++it;
+        }
+    }
+
+    for (vector<Person*>::iterator it = secondPeople.begin(); it != secondPeople.end();) {
+        if (dynamic_cast<Teacher*>(*it) != nullptr) {
+            it = secondPeople.erase(it);
+        }
+        else {
+            ++it;
+        }
+    }
+
+    cout << "\nTeachers:\n";
+
+    for (int i = 0; i < people.size(); ++i) {
+        people[i]->print();
+        cout << endl;
+    }
+
+    cout << "\nStudents:\n";
+
+    for (int i = 0; i < secondPeople.size(); ++i) {
+        secondPeople[i]->print();
+        cout << endl;
+    }
+
+    for (int i = 0; i < people.size(); ++i) {
         delete people[i];
+    }
+
+    for (int i = 0; i < secondPeople.size(); ++i) {
+        delete secondPeople[i];
     }
 
     return 0;
