@@ -17,6 +17,7 @@ protected:
 
 public:
     Person();
+    int getId() const;
     Person(int id, string surname, string name, string patronymic, string birthDate, string phone);
 
     virtual ~Person() = default;

@@ -39,3 +39,7 @@ void Person::print(ostream &out) const {
     out << "Birth Date: " << birthDate << endl;
     out << "Phone: " << phone << endl;
 }
+
+int Person::getId() const {
+    return id;
+}

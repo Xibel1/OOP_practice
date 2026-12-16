@@ -1,7 +1,8 @@
 #include <iostream>
-#include <vector>
+#include <map>
 #include <algorithm>
 #include <cstdlib>
+#include <list>
 #include "Teacher.h"
 #include "Student.h"
 #include "Person.h"
@@ -13,7 +14,8 @@ int menu() {
     cout << "Menu:\n";
     cout << "1. add Teacher\n";
     cout << "2. add Student\n";
-    cout << "3. Exit\n";
+    cout << "3. Search Person by ID\n";
+    cout << "4. Exit\n";
     cout << "Enter your choice: ";
     cin >> choice;
 
@@ -22,100 +24,86 @@ int menu() {
 
 int main() {
 
-    vector<int> oddNumbers(10);
-    vector<int> evenNumbers(10);
+    list<int> oddNumbers(10);
+    list<int> evenNumbers(10);
 
-    for (int i = 0; i < oddNumbers.size(); ++i) {
-        oddNumbers[i] = (rand() % 50) * 2 + 1;
+    for (list<int>::iterator it = oddNumbers.begin(); it != oddNumbers.end(); ++it) {
+        *it = (rand() % 50) * 2 + 1;
     }
 
-    for (vector<int>::iterator it = evenNumbers.begin(); it != evenNumbers.end(); ++it) {
+
+    for (list<int>::iterator it = evenNumbers.begin(); it != evenNumbers.end(); ++it) {
         *it = (rand() % 50 + 1) * 2;
     }
 
-    sort(oddNumbers.begin(), oddNumbers.end());
-    sort(evenNumbers.begin(), evenNumbers.end());
+    oddNumbers.sort();
+    evenNumbers.sort();
 
-    vector<int> mergedNumbers(20);
-
-    merge(oddNumbers.begin(), oddNumbers.end(),
-          evenNumbers.begin(), evenNumbers.end(),
-          mergedNumbers.begin());
+    list<int> mergedNumbers(20);
+    merge(oddNumbers.begin(), oddNumbers.end(), evenNumbers.begin(), evenNumbers.end(), mergedNumbers.begin());
 
     cout << "oddNumbers: ";
-    for (int i = 0; i < oddNumbers.size(); ++i) {
-        cout << oddNumbers[i] << " ";
+    for (list<int>::iterator it = oddNumbers.begin(); it != oddNumbers.end(); ++it) {
+        cout << *it << " ";
     }
     cout << endl;
 
     cout << "evenNumbers: ";
-    for (int i = 0; i < evenNumbers.size(); ++i) {
-        cout << evenNumbers[i] << " ";
+    for (list<int>::iterator it = evenNumbers.begin(); it != evenNumbers.end(); ++it) {
+        cout << *it << " ";
     }
     cout << endl;
 
     cout << "mergedNumbers: ";
-    for (int i = 0; i < mergedNumbers.size(); ++i) {
-        cout << mergedNumbers[i] << " ";
+    for (list<int>::iterator it = mergedNumbers.begin(); it != mergedNumbers.end(); ++it) {
+        cout << *it << " ";
     }
     cout << endl;
 
-    vector<Person*> people;
+    map<int, Person*> people;
 
     int choice = menu();
 
-    while (choice != 3) {
+    while (choice != 4) {
         if (choice == 1) {
-            people.push_back(new Teacher);
+            Teacher* teacher = new Teacher();
+
+            if (people.find(teacher->getId()) == people.end()) {
+                people[teacher->getId()] = teacher;
+            } else {
+                cout << "ID already exists!" << endl;
+                delete teacher;
+            }
+        } else if (choice == 2) {
+            Student* student = new Student();
+
+            if (people.find(student->getId()) == people.end()) {
+                people[student->getId()] = student;
+            } else {
+                cout << "ID already exists!" << endl;
+                delete student;
+            }
         }
-        else if (choice == 2) {
-            people.push_back(new Student);
+        else if (choice == 3) {
+            int id;
+            cout << "Enter ID to search: ";
+            cin >> id;
+
+            auto it = people.find(id);
+            if (it != people.end()) {
+                it->second->print();
+                it->second->showRole();
+            } else {
+                cout << "Person with ID " << id << " not found." << endl;
+            }
         }
 
         choice = menu();
     }
 
-    vector<Person*> secondPeople = people;
-
-    for (vector<Person*>::iterator it = people.begin(); it != people.end();) {
-        if (dynamic_cast<Student*>(*it) != nullptr) {
-            it = people.erase(it);
-        }
-        else {
-            ++it;
-        }
+    for (auto it = people.begin(); it != people.end(); ++it) {
+        delete it->second;
     }
-
-    for (vector<Person*>::iterator it = secondPeople.begin(); it != secondPeople.end();) {
-        if (dynamic_cast<Teacher*>(*it) != nullptr) {
-            it = secondPeople.erase(it);
-        }
-        else {
-            ++it;
-        }
-    }
-
-    cout << "\nTeachers:\n";
-
-    for (int i = 0; i < people.size(); ++i) {
-        people[i]->print();
-        cout << endl;
-    }
-
-    cout << "\nStudents:\n";
-
-    for (int i = 0; i < secondPeople.size(); ++i) {
-        secondPeople[i]->print();
-        cout << endl;
-    }
-
-    for (int i = 0; i < people.size(); ++i) {
-        delete people[i];
-    }
-
-    for (int i = 0; i < secondPeople.size(); ++i) {
-        delete secondPeople[i];
-    }
-
+    people.clear();
     return 0;
 }
