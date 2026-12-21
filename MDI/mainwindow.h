@@ -2,16 +2,15 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <vector>
 #include "Student.h"
 #include "Teacher.h"
-#include "listdialog.h"
+#include "sqlitedbmanager.h"
 
-QT_BEGIN_NAMESPACE
+class ListDialog;
+
 namespace Ui {
 class MainWindow;
 }
-QT_END_NAMESPACE
 
 class MainWindow : public QMainWindow
 {
@@ -28,17 +27,14 @@ private slots:
     void on_pushButtonShowTeachers_clicked();
     void on_pushButtonExit_clicked();
 
-    void addStudent(Student* student);
-    void addTeacher(Teacher* teacher);
+    void addStudent(const Student &object);
+    void addTeacher(const Teacher &object);
 
 private:
     Ui::MainWindow *ui;
-
-    std::vector<Student*> students;
-    std::vector<Teacher*> teachers;
-
-    ListDialog* studentList;
-    ListDialog* teacherList;
+    SqliteDBManager dbManager;
+    ListDialog *studentList = nullptr;
+    ListDialog *teacherList = nullptr;
 };
 
-#endif
+#endif // MAINWINDOW_H

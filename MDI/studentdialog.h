@@ -17,7 +17,7 @@ public:
     ~StudentDialog();
 
 signals:
-    void studentCreated(Student* student);
+    void studentCreated(const Student &object);
 
 private slots:
     void on_pushButtonCreate_clicked();

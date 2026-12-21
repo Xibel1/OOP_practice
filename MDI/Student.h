@@ -23,6 +23,10 @@ public:
 
     ~Student();
 
+    const string& getFaculty() const { return faculty; }
+    int getCourse() const { return course; }
+    const string& getGroup() const { return group; }
+
     void print(ostream &out = cout) const override;
 
     void showRole() const override;

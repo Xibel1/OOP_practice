@@ -2,7 +2,9 @@
 #define LISTDIALOG_H
 
 #include <QDialog>
-#include <QString>
+#include <QSqlDatabase>
+
+class QSqlTableModel;
 
 namespace Ui {
 class ListDialog;
@@ -15,11 +17,12 @@ class ListDialog : public QDialog
 public:
     explicit ListDialog(QWidget *parent = nullptr);
     ~ListDialog();
-
-    void addItem(const QString &text);
+    void setTable(const QSqlDatabase &db, const QString &tableName);
+    void refresh();
 
 private:
     Ui::ListDialog *ui;
+    QSqlTableModel *model = nullptr;
 };
 
 #endif // LISTDIALOG_H

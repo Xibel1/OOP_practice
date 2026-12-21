@@ -17,7 +17,7 @@ public:
     ~TeacherDialog();
 
 signals:
-    void teacherCreated(Teacher* teacher);
+    void teacherCreated(const Teacher &object);
 
 private slots:
     void on_pushButtonCreate_clicked();

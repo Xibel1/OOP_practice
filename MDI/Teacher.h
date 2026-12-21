@@ -18,6 +18,9 @@ public:
             string phone, string commission,
             string subjects);
 
+    const string& getCommission() const { return commission; }
+    const string& getSubjects() const { return subjects; }
+
     void print(ostream &out = cout) const override;
 
     void showRole() const override;

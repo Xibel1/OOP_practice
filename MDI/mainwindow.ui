@@ -6,89 +6,77 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>1057</width>
+    <height>625</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QPushButton" name="pushButtonAddStudent">
-    <property name="geometry">
-     <rect>
-      <x>260</x>
-      <y>320</y>
-      <width>141</width>
-      <height>29</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Add Student</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButtonAddTeacher">
-    <property name="geometry">
-     <rect>
-      <x>260</x>
-      <y>350</y>
-      <width>141</width>
-      <height>29</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Add Teacher</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButtonShowStudents">
-    <property name="geometry">
-     <rect>
-      <x>260</x>
-      <y>380</y>
-      <width>141</width>
-      <height>29</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Show Student</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButtonShowTeachers">
-    <property name="geometry">
-     <rect>
-      <x>260</x>
-      <y>410</y>
-      <width>141</width>
-      <height>29</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Show Teacher</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButtonExit">
-    <property name="geometry">
-     <rect>
-      <x>260</x>
-      <y>440</y>
-      <width>141</width>
-      <height>29</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Exit</string>
-    </property>
-   </widget>
-  </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>800</width>
-     <height>25</height>
-    </rect>
-   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <spacer name="verticalSpacer">
+      <property name="orientation">
+       <enum>Qt::Orientation::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+    <item>
+     <widget class="QPushButton" name="pushButtonAddStudent">
+      <property name="text">
+       <string>Add Student</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="pushButtonAddTeacher">
+      <property name="text">
+       <string>Add Teacher</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="pushButtonShowStudents">
+      <property name="text">
+       <string>Show Students</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="pushButtonShowTeachers">
+      <property name="text">
+       <string>Show Teachers</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="pushButtonExit">
+      <property name="text">
+       <string>Exit</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <spacer name="verticalSpacerBottom">
+      <property name="orientation">
+       <enum>Qt::Orientation::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+   </layout>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>

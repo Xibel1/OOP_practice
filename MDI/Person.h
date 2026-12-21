@@ -17,10 +17,16 @@ protected:
 
 public:
     Person();
-    int getId() const;
     Person(int id, string surname, string name, string patronymic, string birthDate, string phone);
 
     virtual ~Person() = default;
+
+    int getId() const { return id; }
+    const string& getSurname() const { return surname; }
+    const string& getName() const { return name; }
+    const string& getPatronymic() const { return patronymic; }
+    const string& getBirthDate() const { return birthDate; }
+    const string& getPhone() const { return phone; }
 
     virtual void print(ostream &out = cout) const;
 

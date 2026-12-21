@@ -6,16 +6,16 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1067</width>
-    <height>656</height>
+    <width>1105</width>
+    <height>714</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Add Teacher</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
    <item row="0" column="0">
-    <widget class="QLabel" name="label">
+    <widget class="QLabel" name="labelId">
      <property name="text">
       <string>ID:</string>
      </property>
@@ -25,9 +25,9 @@
     <widget class="QLineEdit" name="lineEditId"/>
    </item>
    <item row="1" column="0">
-    <widget class="QLabel" name="label_2">
+    <widget class="QLabel" name="labelSurname">
      <property name="text">
-      <string>Surname</string>
+      <string>Surname:</string>
      </property>
     </widget>
    </item>
@@ -35,9 +35,9 @@
     <widget class="QLineEdit" name="lineEditSurname"/>
    </item>
    <item row="2" column="0">
-    <widget class="QLabel" name="label_3">
+    <widget class="QLabel" name="labelName">
      <property name="text">
-      <string>Name</string>
+      <string>Name:</string>
      </property>
     </widget>
    </item>
@@ -45,9 +45,9 @@
     <widget class="QLineEdit" name="lineEditName"/>
    </item>
    <item row="3" column="0">
-    <widget class="QLabel" name="label_4">
+    <widget class="QLabel" name="labelPatronymic">
      <property name="text">
-      <string>Patronymic</string>
+      <string>Patronymic:</string>
      </property>
     </widget>
    </item>
@@ -55,9 +55,9 @@
     <widget class="QLineEdit" name="lineEditPatronymic"/>
    </item>
    <item row="4" column="0">
-    <widget class="QLabel" name="label_5">
+    <widget class="QLabel" name="labelBirthDate">
      <property name="text">
-      <string>Birth Date</string>
+      <string>Birth Date:</string>
      </property>
     </widget>
    </item>
@@ -65,9 +65,9 @@
     <widget class="QLineEdit" name="lineEditBirthDate"/>
    </item>
    <item row="5" column="0">
-    <widget class="QLabel" name="label_6">
+    <widget class="QLabel" name="labelPhone">
      <property name="text">
-      <string>Phone</string>
+      <string>Phone:</string>
      </property>
     </widget>
    </item>
@@ -75,9 +75,9 @@
     <widget class="QLineEdit" name="lineEditPhone"/>
    </item>
    <item row="6" column="0">
-    <widget class="QLabel" name="label_7">
+    <widget class="QLabel" name="labelCommission">
      <property name="text">
-      <string>Commission</string>
+      <string>Commission:</string>
      </property>
     </widget>
    </item>
@@ -85,9 +85,9 @@
     <widget class="QLineEdit" name="lineEditCommission"/>
    </item>
    <item row="7" column="0">
-    <widget class="QLabel" name="label_8">
+    <widget class="QLabel" name="labelSubjects">
      <property name="text">
-      <string>Subjects</string>
+      <string>Subjects:</string>
      </property>
     </widget>
    </item>
