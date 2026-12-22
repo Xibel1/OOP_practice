@@ -4,33 +4,46 @@
 #include "teacherdialog.h"
 #include "listdialog.h"
 #include <QMessageBox>
+#include <stdexcept>
+#include <QDebug>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
 
-    dbManager.connectToDataBase();
+    try {
+        dbManager.connectToDataBase();
 
-    if (!dbManager.getDB().isOpen() || !dbManager.createTables()) {
-        QMessageBox::critical(this, "Database error", dbManager.lastError());
+        if (!dbManager.getDB().isOpen() ||
+            !dbManager.createTables()) {
+
+            throw std::runtime_error(
+                dbManager.lastError().toStdString());
+        }
+
+        studentList = new ListDialog(this);
+        teacherList = new ListDialog(this);
+
+        studentList->setWindowTitle("Students");
+        teacherList->setWindowTitle("Teachers");
+
+        studentList->setTable(dbManager.getDB(), "students");
+        teacherList->setTable(dbManager.getDB(), "teachers");
+
+        ui->statusbar->showMessage(
+            "Database: " + dbManager.getDB().databaseName());
+
+    } catch (const std::exception &e) {
+        qCritical() << "Database:" << e.what();
+
+        QMessageBox::critical(this, "Database error", e.what());
+
         ui->pushButtonAddStudent->setEnabled(false);
         ui->pushButtonAddTeacher->setEnabled(false);
         ui->pushButtonShowStudents->setEnabled(false);
         ui->pushButtonShowTeachers->setEnabled(false);
-        return;
     }
-
-    studentList = new ListDialog(this);
-    teacherList = new ListDialog(this);
-
-    studentList->setWindowTitle("Students");
-    teacherList->setWindowTitle("Teachers");
-
-    studentList->setTable(dbManager.getDB(), "students");
-    teacherList->setTable(dbManager.getDB(), "teachers");
-
-    ui->statusbar->showMessage("Database: " + dbManager.getDB().databaseName());
 }
 
 MainWindow::~MainWindow()
@@ -59,20 +72,36 @@ void MainWindow::on_pushButtonAddTeacher_clicked()
 
 void MainWindow::addStudent(const Student &object)
 {
-    if (!dbManager.inserIntoTable(object)) {
-        QMessageBox::warning(this, "Database error", dbManager.lastError());
-        return;
+    try {
+        if (!dbManager.inserIntoTable(object)) {
+            throw std::runtime_error(
+                dbManager.lastError().toStdString());
+        }
+
+        studentList->refresh();
+
+    } catch (const std::exception &e) {
+        qWarning() << "addStudent:" << e.what();
+        QMessageBox::warning(this, "Помилка",
+                             "Не вдалося додати студента!");
     }
-    studentList->refresh();
 }
 
 void MainWindow::addTeacher(const Teacher &object)
 {
-    if (!dbManager.inserIntoTable(object)) {
-        QMessageBox::warning(this, "Database error", dbManager.lastError());
-        return;
+    try {
+        if (!dbManager.inserIntoTable(object)) {
+            throw std::runtime_error(
+                dbManager.lastError().toStdString());
+        }
+
+        teacherList->refresh();
+
+    } catch (const std::exception &e) {
+        qWarning() << "addTeacher:" << e.what();
+        QMessageBox::warning(this, "Помилка",
+                             "Не вдалося додати викладача!");
     }
-    teacherList->refresh();
 }
 
 void MainWindow::on_pushButtonShowStudents_clicked()

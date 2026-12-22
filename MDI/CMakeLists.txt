@@ -15,6 +15,8 @@ qt_add_executable(MDI
     teacherdialog.h teacherdialog.cpp teacherdialog.ui
     listdialog.h listdialog.cpp listdialog.ui
     sqlitedbmanager.h sqlitedbmanager.cpp
+    logger.h
+    logger.cpp
 )
 
 target_link_libraries(MDI PRIVATE Qt::Core Qt::Widgets Qt::Sql)

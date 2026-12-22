@@ -3,6 +3,8 @@
 #include <QSqlTableModel>
 #include <QSqlError>
 #include <QMessageBox>
+#include <stdexcept>
+#include <QDebug>
 
 ListDialog::ListDialog(QWidget *parent)
     : QDialog(parent), ui(new Ui::ListDialog)
@@ -32,8 +34,14 @@ void ListDialog::setTable(const QSqlDatabase &db, const QString &tableName)
 
 void ListDialog::refresh()
 {
-    if (model && !model->select()) {
-        QMessageBox::warning(this, "Database error",
-                             model->lastError().text());
+    try {
+        if (model && !model->select()) {
+            throw std::runtime_error(
+                model->lastError().text().toStdString());
+        }
+
+    } catch (const std::exception &e) {
+        qWarning() << "ListDialog:" << e.what();
+        QMessageBox::warning(this, "Database error", e.what());
     }
 }
